@@ -1,0 +1,37 @@
+/* AR Créditos: tema blanco.
+   Toda la página va sobre fondo blanco. La paleta "inversa" (--p-inv-*) de cada página ya es blanca con tinta
+   negra; esta hoja se carga al final y pisa los negros que estaban escritos a mano en las otras hojas.
+   Para volver al tema negro: sacar esta hoja y restaurar --p-inv-* en el <style> de cada página. */
+
+/* las bandas que eran negras: blancas, separadas de la anterior por una línea fina */
+.ground-inverse { background: #fff; color: var(--p-ink); }
+.ground-inverse + .ground-inverse,
+.section.ground-inverse, .footer--dark, .promos__cta, .ccta { border-top: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent); }
+
+/* header */
+.hdr { border-bottom: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent); }
+.hdr.is-scrolled { box-shadow: 0 10px 30px -18px rgb(0 0 0 / .25); }
+.hdr__top { border-bottom-color: color-mix(in oklab, var(--p-ink) 12%, transparent); }
+.hdr__brand .brand-seal, .hdr__mini img { border-color: color-mix(in oklab, var(--p-ink) 22%, transparent); }
+
+/* hero: el marco del calendario en gris claro, la tarjeta blanca con borde */
+.hero__media--ui { background: var(--p-inv-surface); }
+.plan-card { border: 1px solid color-mix(in oklab, var(--p-ink) 16%, transparent); }
+
+/* líneas que eran gris oscuro sobre negro */
+.cpage__stats, .cpage__stats li + li,
+.promos__cats, .promos__cats > li,
+.promos__marcas, .marquee,
+.req { border-color: color-mix(in oklab, var(--p-ink) 14%, transparent); }
+.timeline::before { background: color-mix(in oklab, var(--p-ink) 18%, transparent); }
+
+/* pestañas y miniaturas activas: en negro, para que se distingan sobre el blanco */
+.ctab[aria-pressed="true"] .ctab__ilu,
+.vit__tab[aria-current="true"] .vit__thumb { background: var(--p-ink); color: #fff; }
+
+/* fotos de producto: fondo gris muy claro en vez de negro (las fotos son de fondo transparente) */
+.pc__media, .pm__media, .vit__media, .vit__thumb { background: #f4f4f2; color: var(--p-ink); }
+.vit__tab[aria-current="true"] .vit__thumb { background: var(--p-ink); color: #fff; }
+.pc__media img, .pm__media img, .vit__ilu img { mix-blend-mode: multiply; }
+.pc--skel .pc__media { background: linear-gradient(100deg, #f4f4f2 40%, #e9e9e6 50%, #f4f4f2 60%) 0 0 / 300% 100%; }
+.vit__big { -webkit-text-stroke-color: rgb(20 20 20 / .14); }
